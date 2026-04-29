@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ETHOS — This Week's Biggest Moves</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b1730;
+    --ink-2:#1a2540;
+    --body:#3b4660;
+    --muted:#6b7793;
+    --bg:#eef3f9;
+    --bg-2:#f6f9fc;
+    --card:#ffffff;
+    --line:#dfe6f1;
+    --line-2:#e9eef7;
+    --blue:#0a4a8f;
+    --blue-2:#0e5fb4;
+    --blue-soft:#cfe1f4;
+    --cyan:#3fd3df;
+    --cyan-2:#6fe3ec;
+    --cyan-soft:#dffafd;
+    --teal-deep:#0f7d8a;
+    --pink:#e7c8e6;
+    --pink-ink:#7a3a78;
+    --peach:#f6d6c2;
+    --peach-ink:#9b5224;
+    --mint:#d8efd6;
+    --mint-ink:#3f7e3a;
+    --shadow-sm:0 1px 2px rgba(11,23,48,.06),0 4px 14px -8px rgba(11,23,48,.10);
+    --shadow:0 8px 24px -10px rgba(11,23,48,.18),0 2px 6px rgba(11,23,48,.06);
+    --shadow-lg:0 30px 60px -25px rgba(10,74,143,.35),0 12px 28px -10px rgba(11,23,48,.18);
+    --radius:18px;
+    --radius-lg:26px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:transparent}
+  body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#e7eef8;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{font-family:"Sora","Plus Jakarta Sans",sans-serif;margin:0;letter-spacing:-.01em}
+  p{margin:0;line-height:1.6}
+  a{color:inherit;text-decoration:none}
+
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:7px 16px;border-radius:999px;
+    font-size:11.5px;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;
+  }
+  .pill.cyan{background:#dffafd;color:#0e7585;border:1px solid #b6ecf2}
+  .pill.pink{background:#f6e3f3;color:#7a3a78;border:1px solid #ebcce8}
+  .pill.peach{background:#fbe5d3;color:#9b5224;border:1px solid #f4cfa9}
+  .pill.mint{background:#dff0db;color:#3f7e3a;border:1px solid #c7e2c0}
+  .pill.blue{background:#dbeafe;color:#0a4a8f;border:1px solid #b9d3f3}
+  .pill .dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.7}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.delay-1{transition-delay:.08s}
+  .reveal.delay-2{transition-delay:.16s}
+  .reveal.delay-3{transition-delay:.24s}
+  .reveal.delay-4{transition-delay:.32s}
+
+  @keyframes floaty{0%,100%{transform:translate(0,0)}50%{transform:translate(8px,-12px)}}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(255,71,87,.6)}100%{box-shadow:0 0 0 18px rgba(255,71,87,0)}}
+  @keyframes shimmer{0%{background-position:200% center}100%{background-position:-200% center}}
+  @keyframes tickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ========== BIGGEST MOVES SECTION ========== */
+  .moves{
+    background:transparent;
+    color:#e7eef8;
+    position:relative;
+    overflow:hidden;
+    padding:96px 0 80px;
+  }
+
+
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px;position:relative;z-index:2}
+
+  /* ── Section header ── */
+  .moves-header{
+    display:flex;align-items:flex-end;justify-content:space-between;
+    margin-bottom:48px;flex-wrap:wrap;gap:24px;
+  }
+  .moves-header-left{}
+  .moves-eyebrow{margin-bottom:16px}
+  .moves-title{
+    font-family:"Sora",sans-serif;
+    font-size:clamp(38px,5.5vw,66px);
+    font-weight:800;line-height:.95;
+    letter-spacing:-.03em;
+    color:#fff;
+    margin-bottom:12px;
+  }
+  .moves-title .accent{
+    background:linear-gradient(135deg,#9aeaf3 0%,#3fd3df 50%,#0e7585 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .moves-sub{
+    font-size:15px;color:#8fa3c4;max-width:480px;line-height:1.65;
+  }
+  .moves-header-right{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+  .issue-badge{
+    background:rgba(63,211,223,.12);border:1px solid rgba(63,211,223,.25);
+    color:#9aeaf3;border-radius:10px;padding:10px 18px;
+    font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    display:flex;align-items:center;gap:10px;
+  }
+  .pulse-live{
+    width:8px;height:8px;border-radius:50%;background:#ff4757;flex-shrink:0;
+    box-shadow:0 0 0 0 rgba(255,71,87,.6);animation:pulseDot 1.8s ease-out infinite;
+  }
+
+  /* ── Live ticker ── */
+  .moves-ticker{
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+    border-radius:12px;overflow:hidden;margin-bottom:48px;
+    display:flex;align-items:center;
+  }
+  .ticker-label{
+    background:linear-gradient(135deg,#3fd3df,#0e7585);
+    color:#fff;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;
+    padding:12px 20px;white-space:nowrap;flex-shrink:0;
+  }
+  .ticker-track{flex:1;overflow:hidden;padding:12px 0}
+  .ticker-inner{
+    display:flex;gap:0;white-space:nowrap;
+    animation:tickerMove 28s linear infinite;
+  }
+  .ticker-inner span{
+    font-size:13px;color:#a8b6cf;padding:0 32px;
+    border-right:1px solid rgba(255,255,255,.08);
+  }
+  .ticker-inner span b{color:#9aeaf3;font-weight:700}
+
+  /* ── Main grid ── */
+  .moves-grid{
+    display:grid;
+    grid-template-columns:1.35fr 1fr;
+    grid-template-rows:auto auto;
+    gap:22px;
+    margin-bottom:22px;
+  }
+
+  /* Featured card */
+  .mcard{
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:22px;overflow:hidden;
+    transition:transform .4s cubic-bezier(.2,.7,.3,1),border-color .3s,box-shadow .3s;
+    cursor:pointer;position:relative;
+    display:flex;flex-direction:column;
+  }
+  .mcard::before{
+    content:"";position:absolute;left:0;top:0;width:100%;height:2px;
+    background:linear-gradient(90deg,transparent,#3fd3df,transparent);
+    opacity:0;transition:opacity .3s;
+  }
+  .mcard:hover{
+    transform:translateY(-6px);
+    border-color:rgba(63,211,223,.4);
+    box-shadow:0 30px 60px -20px rgba(63,211,223,.25),0 0 0 1px rgba(63,211,223,.2);
+  }
+  .mcard:hover::before{opacity:1}
+
+  .mcard.featured{grid-column:1;grid-row:1 / span 2}
+  .mcard.sm{grid-column:2}
+
+  /* Card visual scenes */
+  .mcard-scene{
+    position:relative;overflow:hidden;flex-shrink:0;
+  }
+  .mcard.featured .mcard-scene{height:280px}
+  .mcard.sm .mcard-scene{height:160px}
+
+  /* Scene variants */
+  .scene-ai{
+    background:radial-gradient(circle at 35% 40%,#0f4a7a 0%,#040e1e 70%);
+  }
+  .scene-ai .grid-floor{
+    position:absolute;left:0;right:0;bottom:0;height:60%;
+    background:
+      linear-gradient(rgba(63,211,223,.25) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(63,211,223,.18) 1px,transparent 1px);
+    background-size:36px 36px;
+    transform:perspective(600px) rotateX(58deg);transform-origin:bottom;
+    mask-image:linear-gradient(180deg,transparent,#000 70%);
+  }
+  .scene-ai .ai-orb{
+    position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);
+    width:110px;height:110px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#9aeaf3,#0a4a8f 55%,#040e1e 90%);
+    box-shadow:0 0 80px rgba(63,211,223,.6),inset 0 0 30px rgba(255,255,255,.15);
+    animation:bob 5s ease-in-out infinite;
+  }
+  .scene-ai .ai-ring{
+    position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);
+    border-radius:50%;border:1px dashed rgba(63,211,223,.45);
+  }
+  .scene-ai .ai-ring.r1{width:180px;height:180px;animation:spin 16s linear infinite}
+  .scene-ai .ai-ring.r2{width:240px;height:240px;animation:spin 24s linear infinite reverse;border-style:solid;border-color:rgba(63,211,223,.2)}
+
+  .scene-gov{
+    background:linear-gradient(160deg,#1a1208,#2a1f08 60%,#0d0904);
+  }
+  .scene-gov .sun-g{
+    position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);
+    width:90px;height:90px;border-radius:50%;
+    background:radial-gradient(circle,#fff7d0 0%,#ffd54a 35%,#d97757 70%,transparent 95%);
+    box-shadow:0 0 60px rgba(255,213,74,.55);animation:bob 5s ease-in-out infinite;
+  }
+  .scene-gov .ray-g{
+    position:absolute;left:50%;top:46%;width:260px;height:1.5px;
+    background:linear-gradient(90deg,transparent,#ffd54a,transparent);
+    transform:translate(-50%,-50%);opacity:.6;animation:spin 18s linear infinite;
+  }
+  .scene-gov .ray-g.r2{transform:translate(-50%,-50%) rotate(60deg);animation-direction:reverse}
+  .scene-gov .ray-g.r3{transform:translate(-50%,-50%) rotate(120deg)}
+
+  .scene-iot{
+    background:linear-gradient(160deg,#0a1c3d,#0e2550);
+  }
+  .scene-iot .core-n{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:70px;height:70px;border-radius:50%;
+    background:radial-gradient(circle at 35%,#ffd47a,#d97757 55%,#7a3a3a 90%);
+    box-shadow:0 0 50px rgba(255,170,59,.65);animation:bob 5s ease-in-out infinite;
+  }
+  .scene-iot .iot-ring{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    border-radius:50%;border:1px solid rgba(255,200,120,.45);
+  }
+  .scene-iot .iot-ring.r1{width:120px;height:120px;animation:spin 8s linear infinite}
+  .scene-iot .iot-ring.r2{width:170px;height:170px;animation:spin 14s linear infinite reverse;border-style:dashed}
+  .scene-iot .node-dot{
+    position:absolute;width:6px;height:6px;border-radius:50%;background:#ffd47a;
+    box-shadow:0 0 10px rgba(255,212,122,.9);
+  }
+  .scene-iot .node-dot.n1{left:22%;top:30%}
+  .scene-iot .node-dot.n2{right:24%;top:26%}
+  .scene-iot .node-dot.n3{left:28%;bottom:32%}
+  .scene-iot .node-dot.n4{right:18%;bottom:34%}
+
+  .scene-xr{
+    background:radial-gradient(circle at 50%,#4a1272,#1a0530 70%,#10042a 100%);
+  }
+  .scene-xr .vr-hmd{
+    position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);
+    width:130px;height:52px;border-radius:26px;
+    background:linear-gradient(180deg,#2a0d3d,#0d041a);
+    box-shadow:0 0 50px rgba(160,66,151,.5);animation:bob 5s ease-in-out infinite;
+  }
+  .scene-xr .vr-hmd::before,.scene-xr .vr-hmd::after{
+    content:"";position:absolute;top:10px;width:30px;height:30px;border-radius:50%;
+    background:radial-gradient(circle,#9aeaf3,#0e7585);box-shadow:0 0 14px #9aeaf3;
+  }
+  .scene-xr .vr-hmd::before{left:14px}
+  .scene-xr .vr-hmd::after{right:14px}
+  .scene-xr .swirl-xr{
+    position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);
+    border-radius:50%;border:1.5px dashed rgba(192,82,255,.35);
+  }
+  .scene-xr .swirl-xr.s1{width:190px;height:190px;animation:spin 14s linear infinite}
+  .scene-xr .swirl-xr.s2{width:130px;height:130px;animation:spin 10s linear infinite reverse}
+
+  /* Card overlay gradient (for text legibility) */
+  .mcard-scene-overlay{
+    position:absolute;left:0;right:0;bottom:0;height:65%;
+    background:linear-gradient(180deg,transparent,rgba(8,14,28,.92));
+    z-index:2;
+  }
+
+  /* Scene tags */
+  .scene-tag{
+    position:absolute;top:16px;left:18px;z-index:4;
+    font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+    padding:5px 12px;border-radius:7px;backdrop-filter:blur(8px);
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;
+  }
+  .impact-tag{
+    position:absolute;top:16px;right:18px;z-index:4;
+    font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+    padding:5px 12px;border-radius:7px;
+    display:flex;align-items:center;gap:6px;
+  }
+  .impact-tag.high{background:linear-gradient(135deg,#ff4757,#c0392b);color:#fff;box-shadow:0 6px 14px -4px rgba(255,71,87,.5)}
+  .impact-tag.med{background:linear-gradient(135deg,#ffd54a,#d97757);color:#1a0d00;box-shadow:0 6px 14px -4px rgba(255,213,74,.5)}
+  .impact-tag.pos{background:linear-gradient(135deg,#34c759,#1f9d3a);color:#fff;box-shadow:0 6px 14px -4px rgba(52,199,89,.45)}
+  .impact-dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+
+  /* Card body */
+  .mcard-body{padding:24px 26px 26px;flex:1;display:flex;flex-direction:column;gap:12px}
+  .mcard.sm .mcard-body{padding:20px 22px 22px}
+  .mcard-cat{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:#9aeaf3;
+  }
+  .mcard-cat::before{content:"";width:16px;height:1.5px;background:#3fd3df;border-radius:2px}
+  .mcard-title{
+    font-family:"Sora",sans-serif;color:#fff;font-weight:700;line-height:1.2;
+    letter-spacing:-.02em;
+  }
+  .mcard.featured .mcard-title{font-size:26px}
+  .mcard.sm .mcard-title{font-size:17px}
+  .mcard-desc{font-size:14px;color:#8fa3c4;line-height:1.6;flex:1}
+  .mcard.sm .mcard-desc{font-size:13px}
+  .mcard-footer{
+    display:flex;align-items:center;justify-content:space-between;
+    padding-top:16px;border-top:1px solid rgba(255,255,255,.07);margin-top:auto;
+  }
+  .mcard-meta{display:flex;align-items:center;gap:14px}
+  .mcard-date{font-size:12px;color:#5a6f8a;font-weight:600}
+  .mcard-source{
+    font-size:11px;color:#4a7fbf;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    background:rgba(63,211,223,.1);border:1px solid rgba(63,211,223,.2);
+    padding:3px 10px;border-radius:6px;
+  }
+  .mcard-read{
+    font-size:12.5px;font-weight:700;color:#3fd3df;
+    display:flex;align-items:center;gap:6px;transition:gap .2s;
+  }
+  .mcard:hover .mcard-read{gap:10px}
+  .mcard-read .arr{transition:transform .25s}
+  .mcard:hover .mcard-read .arr{transform:translateX(4px)}
+
+  /* ── Bottom small cards row ── */
+  .moves-row{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+    margin-bottom:48px;
+  }
+  .mcard.mini{flex-direction:row;align-items:center;gap:0;border-radius:16px}
+  .mcard.mini .mcard-icon{
+    width:70px;height:70px;flex-shrink:0;
+    display:grid;place-items:center;font-size:28px;
+    background:rgba(255,255,255,.05);border-right:1px solid rgba(255,255,255,.06);
+  }
+  .mcard.mini .mcard-body{padding:16px 18px;gap:6px}
+  .mcard.mini .mcard-title{font-size:14px}
+  .mcard.mini .mcard-desc{font-size:12.5px}
+  .mcard.mini .mcard-footer{padding-top:10px;margin-top:4px}
+
+  /* ── Newsletter CTA strip ── */
+  .moves-newsletter{
+    background:linear-gradient(135deg,rgba(63,211,223,.1),rgba(10,74,143,.25));
+    border:1px solid rgba(63,211,223,.22);
+    border-radius:24px;padding:44px 52px;
+    display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;
+    position:relative;overflow:hidden;
+  }
+  .nl-copy h3{
+    font-family:"Sora",sans-serif;font-size:30px;font-weight:800;color:#fff;
+    letter-spacing:-.025em;line-height:1.1;margin-bottom:10px;
+  }
+  .nl-copy h3 span{
+    background:linear-gradient(135deg,#9aeaf3,#3fd3df);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .nl-copy p{font-size:14.5px;color:#8fa3c4;line-height:1.65;max-width:400px}
+  .nl-stats{display:flex;gap:28px;margin-top:20px}
+  .nl-stat{}
+  .nl-stat .n{font-family:"Sora",sans-serif;font-size:22px;font-weight:800;color:#9aeaf3}
+  .nl-stat .l{font-size:11px;color:#5a6f8a;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+
+  .nl-form{position:relative;z-index:2}
+  .nl-form-box{
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+    border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:16px;
+  }
+  .nl-label{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#5a6f8a;margin-bottom:4px;display:block}
+  .nl-input-row{display:flex;gap:10px}
+  .nl-input{
+    flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+    border-radius:12px;padding:13px 18px;font-size:14px;color:#e7eef8;
+    font-family:"Plus Jakarta Sans",sans-serif;outline:none;
+    transition:border-color .2s,background .2s;
+  }
+  .nl-input::placeholder{color:#3a4f6a}
+  .nl-input:focus{border-color:rgba(63,211,223,.5);background:rgba(63,211,223,.07)}
+  .nl-btn{
+    background:linear-gradient(135deg,#3fd3df,#0e7585);
+    color:#fff;border:none;border-radius:12px;padding:13px 24px;
+    font-size:14px;font-weight:700;font-family:"Plus Jakarta Sans",sans-serif;
+    cursor:pointer;white-space:nowrap;
+    box-shadow:0 10px 22px -8px rgba(63,211,223,.55);
+    transition:transform .2s,box-shadow .2s;
+    display:flex;align-items:center;gap:8px;
+  }
+  .nl-btn:hover{transform:translateY(-1px);box-shadow:0 14px 28px -8px rgba(63,211,223,.65)}
+  .nl-prefs{display:flex;gap:10px;flex-wrap:wrap}
+  .nl-pref{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:12px;font-weight:600;color:#6a8aaa;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+    border-radius:8px;padding:6px 13px;cursor:pointer;
+    transition:background .2s,color .2s,border-color .2s;
+  }
+  .nl-pref:hover,.nl-pref.on{background:rgba(63,211,223,.15);color:#9aeaf3;border-color:rgba(63,211,223,.3)}
+  .nl-pref .chk{width:14px;height:14px;border-radius:4px;border:1.5px solid currentColor;display:grid;place-items:center;flex-shrink:0}
+  .nl-pref.on .chk::after{content:"✓";font-size:9px;color:#9aeaf3}
+  .nl-note{font-size:11.5px;color:#3a4f6a;margin-top:4px}
+
+  /* Responsive */
+  @media(max-width:1080px){
+    .moves-grid{grid-template-columns:1fr}
+    .mcard.featured{grid-column:auto;grid-row:auto}
+    .mcard.sm{grid-column:auto}
+    .moves-row{grid-template-columns:1fr 1fr}
+    .moves-newsletter{grid-template-columns:1fr;gap:32px}
+  }
+  @media(max-width:680px){
+    .wrap{padding:0 20px}
+    .moves{padding:64px 0}
+    .moves-row{grid-template-columns:1fr}
+    .mcard.mini{flex-direction:column}
+    .mcard.mini .mcard-icon{width:100%;height:60px;border-right:none;border-bottom:1px solid rgba(255,255,255,.06)}
+    .moves-newsletter{padding:30px 24px}
+    .nl-input-row{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============== THIS WEEK'S BIGGEST MOVES ============== -->
+<section class="moves" id="moves">
+  <div class="wrap">
+
+    <!-- Header -->
+    <div class="moves-header reveal in">
+      <div class="moves-header-left">
+        <div class="moves-eyebrow">
+          <span class="pill cyan"><span class="dot"></span> Weekly Digest</span>
+        </div>
+        <h2 class="moves-title">This Week's<br><span class="accent">Biggest Moves</span></h2>
+        <p class="moves-sub">The sharpest signals in emerging tech — curated by ETAD every Monday. Stay ahead of the curve without the noise.</p>
+      </div>
+      <div class="moves-header-right">
+        <div class="issue-badge">
+          <span class="pulse-live"></span>
+          Issue #18 · Week of 28 Apr 2026
+        </div>
+      </div>
+    </div>
+
+    <!-- Ticker -->
+    <div class="moves-ticker reveal delay-1 in">
+      <div class="ticker-label">Live Feed</div>
+      <div class="ticker-track">
+        <div class="ticker-inner">
+          <span>🇲🇾 Malaysia AI Governance Bill — <b>Second Reading Passed</b></span>
+          <span>🤖 MCMC Robotics Challenge 2026 — <b>Registration Now Open</b></span>
+          <span>📡 5G-Advanced rollout reaches <b>87% coverage</b> nationwide</span>
+          <span>🔗 Blockchain Trust Framework — <b>Phase 2 Pilot Launched</b></span>
+          <span>🥽 XR Sandbox at MCMC Tower — <b>Open to Public This Friday</b></span>
+          <span>🇲🇾 Malaysia AI Governance Bill — <b>Second Reading Passed</b></span>
+          <span>🤖 MCMC Robotics Challenge 2026 — <b>Registration Now Open</b></span>
+          <span>📡 5G-Advanced rollout reaches <b>87% coverage</b> nationwide</span>
+          <span>🔗 Blockchain Trust Framework — <b>Phase 2 Pilot Launched</b></span>
+          <span>🥽 XR Sandbox at MCMC Tower — <b>Open to Public This Friday</b></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main 2-col grid (featured + 2 side cards) -->
+    <div class="moves-grid reveal delay-2 in">
+
+      <!-- FEATURED -->
+      <div class="mcard featured">
+        <div class="mcard-scene scene-ai">
+          <div class="grid-floor"></div>
+          <div class="ai-ring r1"></div>
+          <div class="ai-ring r2"></div>
+          <div class="ai-orb"></div>
+          <div class="mcard-scene-overlay"></div>
+          <span class="scene-tag">AI &amp; Machine Learning</span>
+          <span class="impact-tag high"><span class="impact-dot"></span> High Impact</span>
+        </div>
+        <div class="mcard-body">
+          <div class="mcard-cat">Featured Story</div>
+          <h3 class="mcard-title">National AI Action Plan 2026–2030 Phase II Enters Execution — Malaysia Sets Global Governance Benchmark</h3>
+          <p class="mcard-desc">Malaysia's second phase of the National AI Action Plan shifts from strategy to execution, with RM2.8 billion allocated toward AI talent pipelines, compute infrastructure, and a binding regulatory framework. MCMC's ETAD unit plays a central implementation role across all five pillars — positioning Malaysia as Southeast Asia's leading AI governance model.</p>
+          <div class="mcard-footer">
+            <div class="mcard-meta">
+              <span class="mcard-date">28 Apr 2026</span>
+              <span class="mcard-source">MCMC · ETAD</span>
+            </div>
+            <span class="mcard-read">Read more <span class="arr">→</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDE CARD 1 -->
+      <div class="mcard sm">
+        <div class="mcard-scene scene-gov">
+          <div class="ray-g"></div>
+          <div class="ray-g r2"></div>
+          <div class="ray-g r3"></div>
+          <div class="sun-g"></div>
+          <div class="mcard-scene-overlay"></div>
+          <span class="scene-tag">Governance</span>
+          <span class="impact-tag pos"><span class="impact-dot"></span> Positive</span>
+        </div>
+        <div class="mcard-body">
+          <div class="mcard-cat">Policy &amp; Regulation</div>
+          <h3 class="mcard-title">ASEAN Digital Framework Ratified — Malaysia Among First Five Signatories</h3>
+          <p class="mcard-desc">The binding ASEAN Digital Economy Framework brings cross-border data governance, e-signature reciprocity, and AI ethics standards under one regional umbrella.</p>
+          <div class="mcard-footer">
+            <div class="mcard-meta">
+              <span class="mcard-date">25 Apr 2026</span>
+              <span class="mcard-source">MOC · ASEAN</span>
+            </div>
+            <span class="mcard-read">Read <span class="arr">→</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDE CARD 2 -->
+      <div class="mcard sm">
+        <div class="mcard-scene scene-iot">
+          <div class="iot-ring r1"></div>
+          <div class="iot-ring r2"></div>
+          <div class="core-n"></div>
+          <div class="node-dot n1"></div>
+          <div class="node-dot n2"></div>
+          <div class="node-dot n3"></div>
+          <div class="node-dot n4"></div>
+          <div class="mcard-scene-overlay"></div>
+          <span class="scene-tag">IoT</span>
+          <span class="impact-tag med"><span class="impact-dot"></span> Watch</span>
+        </div>
+        <div class="mcard-body">
+          <div class="mcard-cat">Internet of Things</div>
+          <h3 class="mcard-title">Smart City Pilot Expands to 12 Malaysian Municipalities With New IoT Data Standards</h3>
+          <p class="mcard-desc">MCMC's Smart City IoT Pilot has grown from 3 to 12 municipalities, deploying unified sensor networks and a new national IoT data interoperability standard.</p>
+          <div class="mcard-footer">
+            <div class="mcard-meta">
+              <span class="mcard-date">24 Apr 2026</span>
+              <span class="mcard-source">MCMC · IoT Unit</span>
+            </div>
+            <span class="mcard-read">Read <span class="arr">→</span></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom mini row (3 quick hits) -->
+    <div class="moves-row reveal delay-3 in">
+
+      <div class="mcard mini">
+        <div class="mcard-icon">🔗</div>
+        <div class="mcard-body">
+          <div class="mcard-cat">Blockchain</div>
+          <h3 class="mcard-title">MCMC Blockchain Trust Registry Goes Live for Digital Credential Verification</h3>
+          <p class="mcard-desc">Public and private sector credential verification now runs through the national blockchain trust registry, reducing fraud by an estimated 60%.</p>
+          <div class="mcard-footer">
+            <span class="mcard-date">23 Apr 2026</span>
+            <span class="mcard-read">Read <span class="arr">→</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mcard mini">
+        <div class="mcard-icon">🥽</div>
+        <div class="mcard-body">
+          <div class="mcard-cat">Extended Reality</div>
+          <h3 class="mcard-title">ETHOS XR Sandbox Opens Immersive Training to All MCMC Departments</h3>
+          <p class="mcard-desc">The new XR Sandbox at MCMC Tower 1 is now available for all departments, featuring 14 immersive learning modules built on the ETHOS XR platform.</p>
+          <div class="mcard-footer">
+            <span class="mcard-date">22 Apr 2026</span>
+            <span class="mcard-read">Read <span class="arr">→</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mcard mini">
+        <div class="mcard-icon">🤖</div>
+        <div class="mcard-body">
+          <div class="mcard-cat">Agentic AI</div>
+          <h3 class="mcard-title">ETX Copilot Pilot Hits 1,000 Active Users Milestone Ahead of Schedule</h3>
+          <p class="mcard-desc">The ETX Copilot, ETHOS's AI assistant built on agentic pipelines, crossed 1,000 active MCMC users six weeks ahead of target — with 84% weekly retention.</p>
+          <div class="mcard-footer">
+            <span class="mcard-date">21 Apr 2026</span>
+            <span class="mcard-read">Read <span class="arr">→</span></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Newsletter subscription -->
+    <div class="moves-newsletter reveal delay-4 in">
+      <div class="nl-copy">
+        <span class="pill mint" style="margin-bottom:18px;display:inline-flex"><span class="dot"></span> Free Weekly</span>
+        <h3>Never Miss a<br><span>Move</span> Again</h3>
+        <p>Get "This Week's Biggest Moves" in your inbox every Monday — distilled to five stories, each with ETAD's analysis on what it means for Malaysia's tech ecosystem.</p>
+        <div class="nl-stats">
+          <div class="nl-stat"><div class="n">4,200+</div><div class="l">Subscribers</div></div>
+          <div class="nl-stat"><div class="n">18</div><div class="l">Issues Published</div></div>
+          <div class="nl-stat"><div class="n">5 min</div><div class="l">Read Time</div></div>
+        </div>
+      </div>
+      <div class="nl-form">
+        <div class="nl-form-box">
+          <div>
+            <span class="nl-label">Your email</span>
+            <div class="nl-input-row">
+              <input class="nl-input" type="email" placeholder="name@mcmc.gov.my"/>
+              <button class="nl-btn">Subscribe ✦</button>
+            </div>
+          </div>
+          <div>
+            <span class="nl-label">Topics I care about</span>
+            <div class="nl-prefs">
+              <div class="nl-pref on"><span class="chk"></span>AI &amp; ML</div>
+              <div class="nl-pref on"><span class="chk"></span>IoT</div>
+              <div class="nl-pref"><span class="chk"></span>Blockchain</div>
+              <div class="nl-pref"><span class="chk"></span>XR</div>
+              <div class="nl-pref"><span class="chk"></span>Governance</div>
+              <div class="nl-pref"><span class="chk"></span>Agentic AI</div>
+            </div>
+          </div>
+          <p class="nl-note">🔒 No spam. Unsubscribe anytime. Published every Monday at 9 AM MYT.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+/* Reveal on scroll */
+(function(){
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+    });
+  },{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(el=>io.observe(el));
+})();
+
+/* Topic preference toggles */
+document.querySelectorAll('.nl-pref').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    btn.classList.toggle('on');
+    const chk = btn.querySelector('.chk');
+    if(!btn.classList.contains('on')) chk.style.setProperty('--v','');
+  });
+});
+
+/* Subscribe button feedback */
+document.querySelector('.nl-btn').addEventListener('click',function(){
+  const inp = document.querySelector('.nl-input');
+  if(inp.value && inp.value.includes('@')){
+    this.textContent = '✓ You\'re in!';
+    this.style.background = 'linear-gradient(135deg,#34c759,#1f9d3a)';
+    inp.value = '';
+  } else {
+    inp.style.borderColor = 'rgba(255,71,87,.5)';
+    inp.focus();
+    setTimeout(()=>inp.style.borderColor='',1800);
+  }
+});
+</script>
+</body>
+</html>
